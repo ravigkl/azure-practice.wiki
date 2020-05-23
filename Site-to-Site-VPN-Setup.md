@@ -15,4 +15,3 @@ $az network vnet create \
     --address-prefix 10.0.0.0/16 \
     --subnet-name Services \
     --subnet-prefix 10.0.0.0/24
-`
