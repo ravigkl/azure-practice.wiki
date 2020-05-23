@@ -13,23 +13,11 @@ The VPN Gateway has 3 mode of connectivity depending on endpoint connections
 ***
 While creating VPN gateway, we have to specify the type, which is either policy based or role based. The preferred choice is route based VPN.
 
-***
+## What is required to required to deploy VPN gateway, the below diagram shows it
+![Required Resources for VPN Gateway](https://docs.microsoft.com/en-gb/learn/modules/connect-on-premises-network-with-vpn-gateway/media/2-resource-requirements-for-vpn-gateway.svg)
 
-SKU	Site-to-site/VNet-to-VNet tunnels	Aggregate throughput benchmark	Border Gateway Protocol (BGP) support
+##HA Scenario - Active/Standby. It is default setting. I is restored in few seconds for planned and in 90 seconds in case of unplanned distruptions.
+![HA - Active/Standby](https://docs.microsoft.com/en-gb/learn/modules/connect-on-premises-network-with-vpn-gateway/media/2-active-standby.svg)
 
-***
-
-Basic*	Maximum: 10	100 Mbps	Not supported
-
-***
-
-VpnGw1/Az	Maximum: 30	650 Mbps	Supported
-***
-VpnGw2/Az	Maximum: 30	1 Gbps	Supported
-***
-VpnGw3/Az	Maximum: 30	1.25 Gbps	Supported
-***
-Basic VPN Gateway should only be used for Dev/Test workloads. In addition, it is unsupported to migrate from 
-***
-Basic to the VpnGW1/2/3/Az skus at a later time without having to remove the gateway and redeploy.`
-***
+##HA - Active/Active using BGP routing protocol
+![HA - Active/Active](https://docs.microsoft.com/en-gb/learn/modules/connect-on-premises-network-with-vpn-gateway/media/2-dual-redundancy.svg)
