@@ -61,14 +61,15 @@ Now that you've tagged the aci-tutorial-app image with the full login server nam
 $docker push <acrLoginServer>/aci-tutorial-app:v1
 
 $ docker push rsContainerRegistry001.azurecr.io/aci-tutorial-app:v1
-The push refers to a repository [rsContainerRegistry001.azurecr.io/aci-tutorial-app]
-3db9cac20d49: Pushed
-13f653351004: Pushed
-4cd158165f4d: Pushed
-d8fbd47558a8: Pushed
-44ab46125c35: Pushed
-5bef08742407: Pushed
-v1: digest: sha256:ed67fff971da47175856505585dcd92d1270c3b37543e8afd46014d328f05715 size: 1576
+
+> The push refers to a repository [rsContainerRegistry001.azurecr.io/aci-tutorial-app]
+> 3db9cac20d49: Pushed
+> 13f653351004: Pushed
+> 4cd158165f4d: Pushed
+> d8fbd47558a8: Pushed
+> 44ab46125c35: Pushed
+> 5bef08742407: Pushed
+> v1: digest: sha256:ed67fff971da47175856505585dcd92d1270c3b37543e8afd46014d328f05715 size: 1576
 
 ## List the images
 $az acr repository list --name rsContainerRegistry001 --output table
@@ -81,3 +82,23 @@ $az acr repository show-tags --name <acrName> --repository aci-tutorial-app --ou
 
 
 $az acr repository show-tags --name rsContainerRegistry001 --repository aci-tutorial-app --output table
+
+## Deploy the container using the Azure CLI
+### Get registry credentials
+$az acr show --name <acrName> --query loginServer
+**Note: A best practice for many scenarios is to create and configure an Azure Active Directory service principal with pull permissions to your registry. See Authenticate with Azure Container Registry from Azure Container Instances for sample scripts to create a service principal with the necessary permissions. Take note of the service principal ID and service principal password. You use these credentials to access the registry when you deploy the container.**
+
+## Deploy to container
+$az container create --resource-group myResourceGroup --name aci-tutorial-app --image <acrLoginServer>/aci-tutorial-app:v1 --cpu 1 --memory 1 --registry-login-server <acrLoginServer> --registry-username <service-principal-ID> --registry-password <service-principal-password> --dns-name-label <aciDnsLabel> --ports 80
+
+## Verify deployment progress
+$az container show --resource-group myResourceGroup --name aci-tutorial-app --query instanceView.state
+
+## View Application name
+$az container show --resource-group myResourceGroup --name aci-tutorial-app --query ipAddress.fqdn
+
+## Log output
+$az container logs --resource-group myResourceGroup --name aci-tutorial-app
+
+## Clean up
+$az group delete --name myResourceGroup
