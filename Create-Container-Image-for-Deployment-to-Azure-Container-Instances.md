@@ -86,6 +86,7 @@ $az acr repository show-tags --name rsContainerRegistry001 --repository aci-tuto
 ## Deploy the container using the Azure CLI
 ### Get registry credentials
 $az acr show --name <acrName> --query loginServer
+
 **Note: A best practice for many scenarios is to create and configure an Azure Active Directory service principal with pull permissions to your registry. See Authenticate with Azure Container Registry from Azure Container Instances for sample scripts to create a service principal with the necessary permissions. Take note of the service principal ID and service principal password. You use these credentials to access the registry when you deploy the container.**
 
 ## Deploy to container
