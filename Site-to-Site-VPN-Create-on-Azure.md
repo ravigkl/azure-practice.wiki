@@ -38,7 +38,7 @@ $az network vnet-gateway create \
     --sku VpnGw1 \
     --no-wait
 
-### Monitor the resource creation
+# Monitor the resource creation
 $watch -d -n 5 az network vnet-gateway list \
     --resource-group $RG \
     --output table
@@ -47,7 +47,7 @@ $watch -d -n 5 az network vnet-gateway list \
     --resource-group $HRG \
     --output table
 
-##Update the local network IP address references
+# Update the local network IP address references
 $az network vnet-gateway list \
     --resource-group $RG \
     --query "[?provisioningState=='Succeeded']" \
@@ -80,11 +80,11 @@ $az network local-gateway update \
     --name LNG-HQ-Network \
     --gateway-ip-address $PIPVNGHQNETWORK
 
-##Create the connections
+# # Create the connections
 Create the shared key to use for the connections. In the following command, replace <shared key> with a text string to use for the IPSec pre-shared key. The pre-shared key is a string of printable ASCII characters no longer than 128 characters. You'll use this pre-shared key on both connections.
 
 $SHAREDKEY=mysecretkey9k
-##Run the below command to create the connections
+# Run the below command to create the connections
 $az network vpn-connection create \
     --resource-group $RG \
     --name Azure-VNet-1-To-HQ-Network \
@@ -100,7 +100,7 @@ $az network vpn-connection create \
     --local-gateway2 LNG-Azure-VNet-1
 
 
-##Verify that the connection is established
+# Verify that the connection is established
 $az network vpn-connection show \
     --resource-group $RG \
     --name Azure-VNet-1-To-HQ-Network  \
@@ -113,5 +113,5 @@ $az network vpn-connection show \
     --output table \
     --query '{Name:name,ConnectionStatus:connectionStatus}'
 
-###The subnets, and connections, with logical connection points, is shown in this diagram. Virtual machines deployed in the Services and Applications subnets can now communicate with each other, now that the VPN connections have been successfully established.
+# The subnets, and connections, with logical connection points, is shown in this diagram. Virtual machines deployed in the Services and Applications subnets can now communicate with each other, now that the VPN connections have been successfully established.
 [https://docs.microsoft.com/en-gb/learn/modules/connect-on-premises-network-with-vpn-gateway/media/4-resources-deployed-during-exercise-final.svg](Site to Site Connections)
