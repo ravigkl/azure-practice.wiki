@@ -59,6 +59,9 @@ $az network local-gateway create \
 $ az network vnet list --output table
 ## 2. Run the following command to verify that the local network gateways have been created successfully
 $ az network local-gateway list \
-    --resource-group [sandbox resource group name] \
+    --resource-group $RG \
+    --output table
+$ az network local-gateway list \
+    --resource-group $HRG \
     --output table
 ![Deployed Resources Diagram](https://docs.microsoft.com/en-gb/learn/modules/connect-on-premises-network-with-vpn-gateway/media/3-resources-deployed-during-exercise.svg)
