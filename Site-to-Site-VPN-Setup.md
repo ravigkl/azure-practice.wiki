@@ -61,6 +61,7 @@ $ az network vnet list --output table
 $ az network local-gateway list \
     --resource-group $RG \
     --output table
+
 $ az network local-gateway list \
     --resource-group $HRG \
     --output table
