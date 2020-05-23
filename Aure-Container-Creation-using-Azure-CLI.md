@@ -9,5 +9,5 @@ $az container show --resource-group myResourceGroup --name mycontainer --query "
 $az container logs --resource-group myResourceGroup --name mycontainer
 ## 5. Attach application log for monitoring
 $az container attach --resource-group myResourceGroup --name mycontainer
-## Delete and clean the resource and container
+## 6. Delete and clean the resource and container
 $az container delete --resource-group myResourceGroup --name mycontainer
