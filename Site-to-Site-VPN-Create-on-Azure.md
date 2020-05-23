@@ -114,4 +114,5 @@ $az network vpn-connection show \
     --query '{Name:name,ConnectionStatus:connectionStatus}'
 
 # The subnets, and connections, with logical connection points, is shown in this diagram. Virtual machines deployed in the Services and Applications subnets can now communicate with each other, now that the VPN connections have been successfully established.
-[https://docs.microsoft.com/en-gb/learn/modules/connect-on-premises-network-with-vpn-gateway/media/4-resources-deployed-during-exercise-final.svg](Site to Site Connections)
+
+![Site to Site Connections](https://docs.microsoft.com/en-gb/learn/modules/connect-on-premises-network-with-vpn-gateway/media/4-resources-deployed-during-exercise-final.svg)
