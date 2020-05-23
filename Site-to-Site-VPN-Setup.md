@@ -6,6 +6,7 @@ In the diagram, notice that the local network gateway names in each location ref
 ***
 `
 ### Run the below code to create VNet named Azure-VNet-1 and Subnet named Services
+`
 $RG="cloud-rg"
 $az network vnet create \
     --resource-group $RG \
