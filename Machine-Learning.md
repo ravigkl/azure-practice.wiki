@@ -11,7 +11,7 @@ Learn how to use Azure Machine Learning.
 View more samples at GitHub
 Get inspired by a large collection of machine learning examples.
 
-[Cyle Rental](https://aka.ms/bike-rentals)
+[Cycle Rental](https://aka.ms/bike-rentals)
  
 View Forum
 Join the discussion of Azure Machine Learning.
