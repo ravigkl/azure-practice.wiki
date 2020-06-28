@@ -10,7 +10,7 @@
 # Blue-green deployments
 A blue-green deployment reduces risk and downtime by running two identical environments. These environments are called blue and green. At any time, only one of the environments is live. A blue-green deployment typically involves a router or load balancer that helps control the flow of traffic.
 
-[Blue Green Deployment Diagram](![Blue Green Deployment](https://github.com/ravigkl/azure-practice/blob/master/2-blue-green-deployment.png))
+![Blue Green Deployment](https://github.com/ravigkl/azure-practice/blob/master/2-blue-green-deployment.png)
 
 Let's say blue is live. As we prepare a new release, we do our final tests in the green environment. After the software is working in the green environment, we just switch the router so that all incoming requests go to the green environment.
 
