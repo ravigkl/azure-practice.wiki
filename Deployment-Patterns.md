@@ -18,7 +18,7 @@ Blue-green deployment also gives us a fast way to do a rollback. If anything goe
 
 # Canary releases
 A canary release is a way to identify potential problems early without exposing all users to the issue. The idea is that we expose a new feature to only a small subset of users before we make it available to everyone.
-
+<img src="https://github.com/ravigkl/azure-practice/blob/master/2-canary-deployment.png"/>
 [Canary Release Diagram](https://github.com/ravigkl/azure-practice/blob/master/2-canary-deployment.png)
 
 In a canary release, we monitor what happens when we release the feature. If the release has problems, then we apply a fix. After the canary release is known to be stable, we move it to the actual production environment.
