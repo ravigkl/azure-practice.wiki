@@ -37,7 +37,7 @@ But this deployment pattern might benefit Mara and me more than anyone else. The
 # Dark launches
 A dark launch is similar to a canary release or switching a feature toggle. Rather than expose a new feature to everyone, in a dark launch we release the feature to a small set of users.
 
-![Dark Lunches Diagram](https://github.com/ravigkl/azure-practice/blob/master/2-dark-lunches.png)
+![Dark Lunches Diagram](https://github.com/ravigkl/azure-practice/blob/master/2-dark-launches.png)
 
 Those users don't know they're testing the feature for us. We don't even highlight the new feature to them. That's why it's called a dark launch. The software is gradually or unobtrusively released to users so we can get feedback and can test performance.
 
