@@ -10,7 +10,7 @@
 # Blue-green deployments
 A blue-green deployment reduces risk and downtime by running two identical environments. These environments are called blue and green. At any time, only one of the environments is live. A blue-green deployment typically involves a router or load balancer that helps control the flow of traffic.
 
-[Blue Green Deployment Diagram](https://github.com/ravigkl/azure-practice/blob/master/2-blue-green-deployment.png)
+[Blue Green Deployment Diagram](![Blue Green Deployment](https://github.com/ravigkl/azure-practice/blob/master/2-blue-green-deployment.png))
 
 Let's say blue is live. As we prepare a new release, we do our final tests in the green environment. After the software is working in the green environment, we just switch the router so that all incoming requests go to the green environment.
 
@@ -18,7 +18,7 @@ Blue-green deployment also gives us a fast way to do a rollback. If anything goe
 
 # Canary releases
 A canary release is a way to identify potential problems early without exposing all users to the issue. The idea is that we expose a new feature to only a small subset of users before we make it available to everyone.
-<img src="https://github.com/ravigkl/azure-practice/blob/master/2-canary-deployment.png"/>
+
 [Canary Release Diagram](https://github.com/ravigkl/azure-practice/blob/master/2-canary-deployment.png)
 
 In a canary release, we monitor what happens when we release the feature. If the release has problems, then we apply a fix. After the canary release is known to be stable, we move it to the actual production environment.
